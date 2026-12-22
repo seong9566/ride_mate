@@ -53,7 +53,7 @@
 - 실행: `dotnet run --project RideMateService --launch-profile http` → `http://localhost:5167/swagger`
 - 서버는 DB 연결 문자열이 없으면 뜨지 않는다. 새로 클론했으면 `db-schema-change` 스킬의 2단계(로컬 MySQL 준비)를 먼저 한다.
 - 작업을 끝내기 전에 빌드가 경고 0으로 통과해야 한다.
-- 엔드포인트·DTO를 바꿨으면 서버를 띄워 Swagger에서 그 API를 호출해 응답을 확인하고, `scripts/update-api-spec.sh`로 갱신한 `openapi.json`을 같은 PR에 넣고 Notion API 문서(정본)를 고친다. 응답 `code`·`message`·오류 상황만 바꿨어도 Notion API 문서를 고친다.
+- 엔드포인트·DTO를 바꿨으면 서버를 띄워 Swagger에서 그 API를 호출해 응답을 확인하고, `sh ../scripts/update-api-spec.sh`로 갱신한 `openapi.json`을 같은 PR에 넣고 Notion API 문서(정본)를 고친다. 응답 `code`·`message`·오류 상황만 바꿨어도 Notion API 문서를 고친다.
 - 확인 호출은 로컬 서버(`localhost`)와 로컬 Docker DB를 대상으로 할 때만 POST·PATCH·DELETE를 승인 없이 쓴다. 이 경우에 한해 전역 규칙 "검증 호출은 GET만"보다 이 문서가 우선한다. 배포된 서버나 원격 DB에는 GET만 쓰고, 쓰기가 필요하면 사용자 승인을 받는다.
 - 서버를 띄우기 전에 `lsof -ti :5167`이 비어 있는지 본다. 이미 쓰이고 있으면 그 프로세스를 종료하지 않는다. `dotnet run --project RideMateService --urls http://localhost:<빈 포트>`로 띄우거나 사용자에게 알린다.
 - 자신이 띄운 서버만, 띄울 때 기록한 PID로 종료한다. 포트로 찾은 PID나 `pkill`처럼 이름으로 종료하지 않는다.
@@ -94,7 +94,7 @@ bash "$TASK_VAULT/.claude/scripts/task.sh" done T0x --project ride-mate
 - `/pr-finish`를 돌릴 때 스킬에 적힌 `handoff.sh`·`task.sh` 호출은 모두 `$TASK_VAULT/.claude/scripts/`의 스크립트로 바꿔 하고, `task.sh`에는 `--project ride-mate`를 붙인다.
   - 2단계(handoff): 위 스크립트에 `--pr <번호> --status "머지 대기"`를 붙여 실행한다. 카드가 있으면 `wip`로 둔다.
   - 머지 뒤 카드 닫기: `bash "$TASK_VAULT/.claude/scripts/task.sh" done <ID> --project ride-mate`.
-  - Notion API 문서를 고친 PR: PR을 만든 직후 고친 페이지의 "머지 대기" 표시에 PR 번호를 채우고 PR 본문에 페이지 목록을 적는다. 머지 뒤에는 카드 닫기와 함께 "머지 대기" 표시를 지우고, "머지 시 삭제" 페이지는 사용자 확인 뒤 지운다.
+  - Notion API 문서를 고친 PR: PR을 만든 직후 고친 페이지의 "머지 대기" 표시에 PR 번호를 채우고 PR 본문에 페이지 목록과 고치기 전 내용을 적는다. 머지 뒤에는 카드 닫기와 함께 "머지 대기" 표시를 지우고, "머지 시 삭제" 페이지는 사용자 확인 뒤 지운다.
   - 카드의 완료기준 일부만 끝낸 PR: handoff에 `--closes`를 붙이지 않고, 머지 뒤 `bash "$TASK_VAULT/.claude/scripts/task.sh" todo <ID> --project ride-mate`로 되돌린다.
 
 ## 커밋 훅
