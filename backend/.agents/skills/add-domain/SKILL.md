@@ -9,7 +9,7 @@ description: RideMate 백엔드에 새 도메인(DTO·Repository·Service·Contr
 
 ## 하지 말 것
 
-- `main`, `backend`, `backend-dev` 브랜치에서 시작하지 않는다. 그 브랜치면 멈추고 `start-task` 스킬로 카드와 브랜치부터 만든다.
+- `main`, `backend`, `backend-dev` 브랜치에서 시작하지 않는다. 그 브랜치면 멈추고 카드와 브랜치부터 만든다(`AGENTS.md` 작업 흐름).
 - 엔티티를 손으로 만들지 않는다. 필요한 엔티티가 `Commons/DBModels/`에 없으면 멈추고 `db-schema-change` 스킬로 테이블부터 만든다.
 - 엔티티 클래스 이름과 `{도메인}`이 같으면 진행하지 않는다(예: 둘 다 `Pickup`). 도메인 네임스페이스가 엔티티 이름을 가려 빌드가 실패한다(CS0118). 멈추고 사용자에게 알린다.
 - 템플릿의 구조(try/catch, 반환 타입, 응답 문구, `[Produces]`·`[SwaggerOperation]`·`[ProducesResponseType]`)를 바꾸지 않는다. 바꾸는 것은 자리표시자, 업무 필드, 쿼리, 메서드 목록, 동작에 따른 HTTP 메서드 어트리뷰트와 라우트(`api.md`의 표), 그리고 `[ProducesResponseType]`의 응답 타입뿐이다.
@@ -56,7 +56,7 @@ description: RideMate 백엔드에 새 도메인(DTO·Repository·Service·Contr
 4. `RideMateService.csproj`에 11번 항목을 추가한다.
 5. `dotnet build RideMateService.sln -warnaserror`가 경고 0으로 통과하도록 고친다. 세 번 고쳐도 통과하지 못하면 멈추고 남은 오류를 사용자에게 알린다.
 6. 서버를 띄워 Swagger에서 새 API를 호출하고 응답을 확인한다. 로컬 서버와 로컬 DB가 대상일 때만 쓰기 API도 호출한다. 서버를 띄우고 끄는 방법은 `backend/AGENTS.md` §빌드·실행·검증을 따른다. `sign` 구간 API는 `docs/security.md`의 방법으로 받은 access 토큰을 Bearer로 실어 호출한다.
-7. `update-api-spec` 스킬로 `docs/api/openapi.json`을 갱신하고 Notion API 문서(정본)에 새 API 페이지를 쓴다. Notion에 연결되지 않은 실행 환경이면 `openapi.json`까지만 하고, 써야 할 Notion 페이지를 결과 보고에 남긴다(Notion은 연결된 세션이 쓴다).
+7. `scripts/update-api-spec.sh`로 `docs/api/openapi.json`을 갱신하고 Notion API 문서(정본)에 새 API 페이지를 쓴다. Notion에 연결되지 않은 실행 환경이면 `openapi.json`까지만 하고, 써야 할 Notion 페이지를 결과 보고에 남긴다(Notion은 연결된 세션이 쓴다).
 8. `feat: <한국어 요약>`으로 커밋한다.
 
 ## 완료 조건

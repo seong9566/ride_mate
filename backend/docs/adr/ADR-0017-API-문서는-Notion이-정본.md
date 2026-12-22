@@ -2,6 +2,7 @@
 
 - 상태: **채택** (2026-11-11)
 - PR #12에서 정한 "API마다 레포 `docs/api/{도메인}/{액션}.md`를 둔다"를 대체한다. `openapi.json`은 그대로 레포에 둔다.
+- 2026-12-22: 프로젝트 종료로 `update-api-spec` 스킬을 지웠다. 양식 규칙과 갱신 절차는 커밋 `5189ac8`의 `backend/.agents/skills/update-api-spec/SKILL.md`에서 볼 수 있다.
 
 ## 결정
 
