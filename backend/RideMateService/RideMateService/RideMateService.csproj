@@ -11,8 +11,10 @@
       <PackageReference Include="BCrypt.Net-Next" Version="4.2.1" />
       <PackageReference Include="Dapper" Version="2.1.89" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
-      <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.14" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
       <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+      <!-- Microsoft.IdentityModel.Tokens가 가져오는 10.0.2에 취약점(GHSA-jhxf-6qff-p2jg)이 있어 직접 올린다 -->
+      <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         <PrivateAssets>all</PrivateAssets>
